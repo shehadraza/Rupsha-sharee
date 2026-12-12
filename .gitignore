@@ -1,37 +1,40 @@
 
 # Dependencies
-node_modules/
+**/node_modules/
 
-# Build files
-dist/
-build/
-.next/
-out/
-
-# Environment variables - keep secrets out of GitHub
-.env
-.env.*
+# Environment variables
 **/.env
 **/.env.*
 !.env.example
 !**/.env.example
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Python environments
+**/.venv/
+**/.venv-*/
+**/venv/
+**/__pycache__/
+*.py[cod]
 
-# Coverage
-coverage/
-
-# Vercel
-.vercel/
+# Build outputs
+**/.next/
+**/dist/
+**/build/
+**/out/
+**/coverage/
+**/.vercel/
 
 # TypeScript
 *.tsbuildinfo
-next-env.d.ts
+**/next-env.d.ts
 
-# Miscellaneous
+# Logs
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+# OS files
 .DS_Store
-*.pem
+Thumbs.db
+
+# Local Git backup
+**/.git-backup/

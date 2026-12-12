@@ -1,0 +1,567 @@
+
+.motionSection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 100px 5% 105px;
+  background: #fbfaf8;
+  color: #211916;
+  isolation: isolate;
+}
+
+.sectionHeading {
+  text-align: center;
+  margin: 0 auto 25px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #96784f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: #211916;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.sectionHeading h2 em {
+  color: #741d30;
+  font-weight: 400;
+}
+
+.motionIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  width: min(100%, 1100px);
+  margin: 0 auto 52px;
+}
+
+.motionIntro p {
+  max-width: 480px;
+  margin: 0;
+  color: #766c66;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.45vw, 18px);
+  line-height: 1.8;
+}
+
+.motionIntro > span {
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  color: #96784f;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.motionGallery {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 24px;
+  perspective: 1400px;
+}
+
+.motionRow {
+  width: 100%;
+  overflow: hidden;
+}
+
+.motionTrack {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.motionRowForward .motionTrack {
+  animation: rupshaMotionForward 42s linear infinite;
+}
+
+.motionRowReverse .motionTrack {
+  animation: rupshaMotionReverse 47s linear infinite;
+}
+
+.motionSet {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 25px;
+  padding-right: 25px;
+}
+
+.motionCard {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(250px, 27vw, 350px);
+  width: clamp(250px, 27vw, 350px);
+  color: #211916;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+}
+
+.motionCard:nth-child(odd) {
+  transform: rotateY(8deg);
+}
+
+.motionCard:nth-child(even) {
+  transform: rotateY(-5deg);
+}
+
+.motionCard:hover,
+.motionCard:focus-visible {
+  z-index: 2;
+  transform: translateY(-7px) rotateY(0deg);
+  filter: drop-shadow(0 16px 22px rgba(39, 22, 20, 0.14));
+}
+
+.motionMedia {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 36vw, 420px);
+  overflow: hidden;
+  background: #e9e1d8;
+  isolation: isolate;
+}
+
+.motionMedia video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.055);
+  transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.motionCard:hover .motionMedia video,
+.motionCard:focus-visible .motionMedia video {
+  transform: scale(1.12);
+}
+
+.motionCardShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 12, 0.32) 0%,
+    transparent 25%,
+    transparent 58%,
+    rgba(20, 12, 12, 0.48) 100%
+  );
+}
+
+.motionCardNumber {
+  position: absolute;
+  top: 19px;
+  left: 20px;
+  z-index: 2;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+
+.motionCardNumber span {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+}
+
+.motionMediaLabel {
+  position: absolute;
+  top: 25px;
+  right: 18px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.motionDiscover {
+  position: absolute;
+  right: 19px;
+  bottom: 20px;
+  left: 19px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.motionDiscover span {
+  font-size: 17px;
+}
+
+.motionCard:hover .motionDiscover,
+.motionCard:focus-visible .motionDiscover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motionCardCopy {
+  padding: 19px 2px 0;
+}
+
+.motionCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #96784f;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+
+.motionCardMeta span:last-child {
+  color: #a79b91;
+}
+
+.motionCardCopy h3 {
+  margin: 0 0 7px;
+  color: #211916;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.motionCardCopy p {
+  margin: 0;
+  color: #837871;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.motionFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(116, 29, 48, 0.16);
+  color: #96784f;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+
+/* Modal is rendered through a portal directly inside document.body. */
+.motionModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 28px;
+  background: rgba(18, 9, 12, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  animation: rupshaModalFade 0.3s ease both;
+}
+
+.motionModalContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 940px);
+  max-height: calc(100vh - 56px);
+  margin: auto;
+  animation: rupshaModalEnter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.modalVideoFrame {
+  position: relative;
+  width: min(100%, 850px);
+  height: min(68vh, 690px);
+  overflow: hidden;
+  background: #100d0d;
+}
+
+.modalVideoFrame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #100d0d;
+}
+
+.modalVideoShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22),
+    transparent 22%,
+    transparent 75%,
+    rgba(0, 0, 0, 0.2)
+  );
+}
+
+.modalFilmLabel {
+  position: absolute;
+  top: 19px;
+  left: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.motionModalCaption {
+  width: min(100%, 850px);
+  padding: 23px 10px 0;
+  text-align: center;
+  color: #fff;
+}
+
+.motionModalCaption > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #c7a875;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.motionModalCaption h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 4vw, 40px);
+  font-weight: 400;
+}
+
+.motionModalCaption p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes rupshaMotionForward {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rupshaMotionReverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rupshaModalFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rupshaModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .motionSection {
+    padding: 75px 5% 75px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 20px;
+  }
+
+  .eyebrow {
+    margin-bottom: 14px;
+    font-size: 9px;
+  }
+
+  .sectionHeading h2 {
+    font-size: clamp(39px, 10vw, 58px);
+  }
+
+  .motionIntro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 35px;
+  }
+
+  .motionIntro p {
+    max-width: 100%;
+    font-size: 15px;
+  }
+
+  .motionIntro > span {
+    font-size: 8px;
+  }
+
+  .motionGallery {
+    gap: 22px;
+    padding-top: 8px;
+  }
+
+  .motionRowForward .motionTrack {
+    animation-duration: 34s;
+  }
+
+  .motionRowReverse .motionTrack {
+    animation-duration: 38s;
+  }
+
+  .motionSet {
+    gap: 17px;
+    padding-right: 17px;
+  }
+
+  .motionCard {
+    flex-basis: 245px;
+    width: 245px;
+  }
+
+  .motionCard:nth-child(odd) {
+    transform: rotateY(6deg);
+  }
+
+  .motionCard:nth-child(even) {
+    transform: rotateY(-4deg);
+  }
+
+  .motionMedia {
+    height: 320px;
+  }
+
+  .motionCardCopy {
+    padding-top: 15px;
+  }
+
+  .motionCardCopy h3 {
+    font-size: 22px;
+  }
+
+  .motionDiscover {
+    opacity: 1;
+    transform: translateY(0);
+    font-size: 8px;
+  }
+
+  .motionFoot {
+    flex-wrap: wrap;
+    margin-top: 25px;
+    font-size: 7px;
+  }
+
+  .motionModal {
+    padding: 14px;
+  }
+
+  .motionModalContent {
+    max-height: calc(100dvh - 28px);
+  }
+
+  .modalVideoFrame {
+    width: 100%;
+    height: min(66dvh, 560px);
+  }
+
+  .modalFilmLabel {
+    top: 13px;
+    left: 13px;
+    font-size: 8px;
+  }
+
+  .motionModalCaption {
+    padding-top: 18px;
+  }
+
+  .motionModalCaption h3 {
+    font-size: 29px;
+  }
+
+  .motionModalCaption p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .motionCard {
+    flex-basis: 225px;
+    width: 225px;
+  }
+
+  .motionMedia {
+    height: 295px;
+  }
+
+  .motionFoot {
+    gap: 12px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionRowForward .motionTrack,
+  .motionRowReverse .motionTrack {
+    animation: none;
+  }
+
+  .motionCard,
+  .motionMedia video,
+  .motionDiscover {
+    transition: none;
+  }
+}

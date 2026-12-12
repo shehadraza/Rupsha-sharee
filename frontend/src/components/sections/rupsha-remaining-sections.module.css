@@ -1,0 +1,2558 @@
+
+/* =========================================================
+   RUPSHA — COMPLETE REMAINING SECTIONS STYLESHEET
+   Luxury Silk / Editorial Fashion Experience
+========================================================= */
+
+
+/* =========================================================
+   SHARED SECTIONS
+========================================================= */
+
+.trySection,
+.pickSection,
+.railSection,
+.devotionSection,
+.feelSection,
+.motionSection,
+.bridalSection,
+.weaveSection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: #211916;
+  isolation: isolate;
+}
+
+:global(html) {
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
+}
+
+:global(body) {
+  overflow-x: hidden;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #96784f;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+}
+
+.sectionHeading {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.sectionHeading h2,
+.tryIntro h2,
+.feelText h2 {
+  margin: 13px 0 0;
+  color: #271b18;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.05;
+  transition: letter-spacing 0.6s ease;
+}
+
+.sectionHeading h2 em,
+.tryIntro h2 em,
+.feelText h2 em {
+  color: #741d30;
+  font-weight: 400;
+}
+
+.sectionHeading:hover h2 {
+  letter-spacing: -2.5px;
+}
+
+.tryIntro p,
+.pickHeader > p,
+.editorialHeading > p,
+.feelText > p {
+  margin: 0;
+  color: #786d63;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   TRY THE LOOK
+========================================================= */
+
+.trySection {
+  padding: 88px 5.5% 100px;
+}
+
+.tryIntro {
+  display: flex;
+  max-width: 1500px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 auto 38px;
+}
+
+.sideNote {
+  padding-bottom: 7px;
+  color: #9b8b78;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.tryLayout {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 265px;
+  max-width: 1500px;
+  min-height: 610px;
+  margin: auto;
+  border-top: 1px solid #e9e0d4;
+  border-bottom: 1px solid #e9e0d4;
+}
+
+.modelPicker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 10px 25px 0;
+  border-right: 1px solid #eee6dc;
+}
+
+.verticalLabel {
+  color: #a18a6d;
+  font-size: 8px;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.modelThumbnails {
+  display: flex;
+  width: 70px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modelThumb {
+  position: relative;
+  width: 62px;
+  height: 75px;
+  overflow: hidden;
+  padding: 2px;
+  border: 1px solid transparent;
+  background: #f7f3ed;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: 0.3s ease;
+}
+
+.modelThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.modelThumb span {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  color: #fff;
+  font-size: 8px;
+  text-shadow: 0 1px 4px #333;
+}
+
+.thumbActive {
+  border-color: #a7834f;
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.modelStage {
+  position: relative;
+  display: flex;
+  min-height: 610px;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 75%,
+      #f2e9dc 0%,
+      #fff 65%
+    );
+  isolation: isolate;
+}
+
+.stageHalo {
+  position: absolute;
+  bottom: 7%;
+  width: min(70%, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #efe3d2 0%,
+    rgba(248, 243, 235, 0.4) 60%,
+    transparent 70%
+  );
+  animation: haloBreath 7s ease-in-out infinite alternate;
+}
+
+.heroModel {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: 94%;
+  max-width: 90%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 16px 14px rgba(55, 35, 22, 0.13));
+  transform-origin: center bottom;
+  animation: modelArrive 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: filter 0.6s ease;
+}
+
+.modelStage:hover .heroModel {
+  filter: drop-shadow(0 22px 22px rgba(55, 35, 22, 0.2));
+}
+
+@keyframes modelArrive {
+  from {
+    opacity: 0;
+    transform: translateX(34px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes haloBreath {
+  from {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.stageCaption {
+  position: absolute;
+  z-index: 3;
+  top: 23px;
+  left: 25px;
+  color: #a38b6e;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.stageIndex {
+  position: absolute;
+  bottom: 24px;
+  left: 25px;
+  color: #7c2634;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.stageIndex i {
+  color: #a99b89;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.stageArrow {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #cbb89e;
+  border-radius: 50%;
+  background: #fff;
+  color: #762238;
+  cursor: pointer;
+  font-size: 18px;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.stageArrow:hover {
+  transform: translateX(4px);
+  background: #641b2b;
+  color: #fff;
+}
+
+.lookDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 42px 0 30px 25px;
+}
+
+.lookDetails h3,
+.railProduct h3 {
+  margin: 17px 0 7px;
+  color: #42231f;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.lookDetails > p,
+.railProduct > p {
+  margin: 0 0 22px;
+  color: #8a7867;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.detailRule {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 20px;
+  background: #e7ded1;
+}
+
+.detailLabel {
+  color: #9d8057;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+
+.lookDetails > strong {
+  margin-top: 8px;
+  color: #3d2821;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.swatchLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 23px 0 28px;
+}
+
+.swatchLine > span {
+  width: 19px;
+  height: 19px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  outline: 1px solid #cbbda9;
+}
+
+.swatchLine small {
+  color: #827467;
+  font-size: 10px;
+}
+
+.primaryButton {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 17px;
+  border: 1px solid #641b2b;
+  border-radius: 30px;
+  background: #641b2b;
+  color: #fff;
+  cursor: pointer;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.primaryButton:hover {
+  background: #fff;
+  color: #641b2b;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(100, 27, 43, 0.13);
+}
+
+.primaryButton b {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.detailFoot {
+  margin-top: auto;
+  padding-top: 25px;
+  color: #a18e79;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   PICK A SILK
+========================================================= */
+
+.pickSection {
+  padding: 95px 0 65px;
+  background: #fbfaf8;
+}
+
+.pickHeader {
+  display: flex;
+  max-width: 1450px;
+  width: 89%;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 auto 40px;
+}
+
+.pickHeader .sectionHeading {
+  margin: 0;
+  text-align: left;
+}
+
+.pickHeader > p {
+  max-width: 290px;
+  padding-bottom: 7px;
+}
+
+.bookViewport {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 20px 5.5% 35px;
+  perspective: 1500px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bookViewport::-webkit-scrollbar,
+.editorialViewport::-webkit-scrollbar,
+.railTrack::-webkit-scrollbar,
+.motionStage::-webkit-scrollbar,
+.bridalGallery::-webkit-scrollbar {
+  display: none;
+}
+
+.bookTrack {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 10px 0;
+}
+
+.silkBook {
+  position: relative;
+  flex: 0 0 185px;
+  height: 280px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(83, 48, 35, 0.18);
+  background: #6c2b37;
+  box-shadow: 8px 12px 20px rgba(50, 32, 23, 0.18);
+  cursor: pointer;
+  transform: rotateY(-8deg) rotateZ(-1deg);
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.55s;
+}
+
+.silkBook:nth-child(even) {
+  transform: rotateY(8deg) rotateZ(1deg);
+}
+
+.silkBook img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  opacity: 0.75;
+  mix-blend-mode: luminosity;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.5s ease;
+}
+
+.bookTint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.56;
+  mix-blend-mode: multiply;
+  transition: opacity 0.6s ease;
+}
+
+.bookTop {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  left: 13px;
+  color: #fff;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.bookCopy {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 20px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.bookCopy small {
+  margin-bottom: 8px;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.bookCopy strong {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.bookCopy i {
+  margin-top: 8px;
+  font-family: Georgia, serif;
+  font-size: 10px;
+}
+
+.bookSpine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 9px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+}
+
+.silkBook:hover,
+.bookActive {
+  z-index: 2;
+  box-shadow: 12px 22px 28px rgba(50, 32, 23, 0.24);
+  transform: translateY(-13px) rotateY(0) rotateZ(0) scale(1.055);
+}
+
+.silkBook:hover img,
+.bookActive img {
+  transform: scale(1.07);
+  opacity: 0.9;
+}
+
+.silkBook:hover .bookTint {
+  opacity: 0.38;
+}
+
+.pickControls {
+  display: flex;
+  max-width: 1450px;
+  width: 89%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  color: #927b5d;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.pickControls > div {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.pickControls button,
+.railNav button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cdbb9f;
+  border-radius: 50%;
+  background: transparent;
+  color: #70472f;
+  cursor: pointer;
+  font-size: 15px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.pickControls button:hover,
+.railNav button:hover {
+  background: #741d30;
+  color: #fff;
+}
+
+
+/* =========================================================
+   EVERY SILK ON THE RAIL
+========================================================= */
+
+.railSection {
+  padding: 90px 4.5% 100px;
+}
+
+.railExperience {
+  display: grid;
+  max-width: 1500px;
+  min-height: 550px;
+  grid-template-columns: minmax(0, 1fr) 0;
+  gap: 0;
+  margin: auto;
+  transition:
+    grid-template-columns 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    gap 0.55s;
+}
+
+.railPanelOpen {
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 24px;
+}
+
+.railGallery {
+  position: relative;
+  min-width: 0;
+  min-height: 550px;
+  overflow: hidden;
+  border-bottom: 1px solid #e9dfd2;
+  background:
+    radial-gradient(
+      ellipse at 50% 72%,
+      #f3ecdf,
+      transparent 65%
+    ),
+    #fff;
+}
+
+.metalRail {
+  position: absolute;
+  z-index: 2;
+  top: 45px;
+  right: 4%;
+  left: 4%;
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(
+    #f4dba9,
+    #a9783e 38%,
+    #e9c58b 70%,
+    #8a5c30
+  );
+  box-shadow: 0 5px 8px #68421e26;
+  transform-origin: center;
+  animation: railShine 8s ease-in-out infinite;
+}
+
+.metalRail i {
+  position: absolute;
+  top: -5px;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #a57a43;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff0c9,
+    #a4763c 75%
+  );
+}
+
+.metalRail i:first-child {
+  left: -7px;
+}
+
+.metalRail i:last-child {
+  right: -7px;
+}
+
+@keyframes railShine {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+.railTrack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 48px 18px 15px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.railGarment {
+  position: relative;
+  flex: 0 0 16.2%;
+  min-width: 130px;
+  height: 460px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.82;
+  scroll-snap-align: center;
+  transform: scale(0.94);
+  transform-origin: top center;
+  will-change: transform;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    filter 0.5s ease;
+  filter: saturate(0.88);
+}
+
+.railGarment:hover,
+.garmentActive {
+  z-index: 3;
+  opacity: 1;
+  transform: translateY(-6px) scale(1.035);
+  filter: saturate(1.08);
+}
+
+.railGarment > img {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  height: 400px;
+  object-fit: contain;
+  object-position: top center;
+  filter: drop-shadow(0 12px 8px #4b33251c);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.railGarment:hover > img,
+.garmentActive > img {
+  filter: drop-shadow(0 18px 13px rgba(75, 51, 37, 0.2));
+  transform: scale(1.04);
+}
+
+.railName {
+  position: absolute;
+  right: 0;
+  bottom: 13px;
+  left: 0;
+  color: #725e4b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  text-align: center;
+}
+
+.garmentActive .railName {
+  color: #741d30;
+}
+
+.railNav {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 43px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 0 16px;
+  border-top: 1px solid #eee5d8;
+  background: #fff;
+}
+
+.railNav span {
+  margin-right: auto;
+  color: #9a805e;
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+
+.railNav button {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+.railProduct {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+  padding: 22px 19px 16px;
+  border: 1px solid #e9ddca;
+  background: #faf6ef;
+  box-shadow: 0 12px 32px #5b3c2012;
+  animation: panelIn 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(65px);
+    clip-path: inset(0 0 0 18%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+}
+
+.panelClose {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: none;
+  color: #785c43;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.railProduct > .eyebrow {
+  display: block;
+  padding-right: 20px;
+  font-size: 7px;
+}
+
+.railProduct > img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  margin: 14px auto 12px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 9px #4b33251b);
+}
+
+.railProduct h3 {
+  margin: 8px 0 5px;
+  font-size: 23px;
+}
+
+.railProduct > p {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+
+.railProduct > strong {
+  color: #4b2a22;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.railViewButtons {
+  display: flex;
+  gap: 7px;
+  margin: 17px 0 10px;
+}
+
+.railViewButtons button {
+  flex: 1;
+  height: 31px;
+  border: 1px solid #d3c2aa;
+  border-radius: 18px;
+  background: transparent;
+  color: #765b42;
+  cursor: pointer;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.railViewButtons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.railViewButtons .chosenView {
+  border-color: #741d30;
+  background: #741d30;
+  color: #fff;
+}
+
+.railPanelFoot {
+  display: block;
+  margin-top: 15px;
+  color: #9b876f;
+  font-size: 7px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.restorePanel {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 22px;
+  border: 1px solid #741d30;
+  background: #741d30;
+  color: #fff;
+  cursor: pointer;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.restorePanel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(100, 27, 43, 0.13);
+}
+
+
+/* =========================================================
+   DRAPED IN DEVOTION
+========================================================= */
+
+.devotionSection {
+  padding: 95px 0 90px;
+  background: #fbfaf8;
+}
+
+.editorialHeading {
+  display: flex;
+  max-width: 1450px;
+  width: 89%;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 auto 34px;
+}
+
+.editorialHeading .sectionHeading {
+  margin: 0;
+  text-align: left;
+}
+
+.editorialHeading > p {
+  max-width: 280px;
+  padding-bottom: 7px;
+}
+
+.editorialViewport {
+  overflow-x: auto;
+  padding: 8px 5.5% 24px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editorialTrack {
+  display: flex;
+  width: max-content;
+  gap: 17px;
+}
+
+.editorialCard {
+  position: relative;
+  flex: 0 0 245px;
+  height: 350px;
+  overflow: hidden;
+  background: #421f25;
+  box-shadow: 0 12px 25px #321c1b20;
+  transform: perspective(900px) rotateY(-4deg);
+  will-change: transform;
+  transition: transform 0.4s ease;
+}
+
+.editorialCard:hover {
+  transform: perspective(900px) rotateY(0) translateY(-8px);
+}
+
+.editorialCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  opacity: 0.82;
+  transition:
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.5s ease;
+}
+
+.editorialCard:hover img {
+  transform: scale(1.09);
+  opacity: 1;
+}
+
+.editorialCard::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #211215d9);
+  content: "";
+}
+
+.editorialCard > div {
+  position: absolute;
+  z-index: 2;
+  right: 13px;
+  bottom: 19px;
+  left: 17px;
+  color: #fff;
+}
+
+.editorialCard small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.editorialCard h3 {
+  margin: 8px 0 5px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.editorialCard p {
+  margin: 0;
+  color: #eee0d0;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+}
+
+
+/* =========================================================
+   FEEL THE DRAPE
+========================================================= */
+
+.feelSection {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr 0.5fr;
+  align-items: center;
+  gap: 30px;
+  padding: 105px 6%;
+  background: #fff;
+}
+
+.feelText h2 {
+  font-size: clamp(42px, 4.5vw, 62px);
+}
+
+.feelText > p {
+  max-width: 280px;
+  margin: 16px 0 25px;
+}
+
+.outlineButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 13px 17px;
+  border: 1px solid #b99c72;
+  border-radius: 30px;
+  background: #fff;
+  color: #6c452d;
+  cursor: pointer;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  text-decoration: none;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.outlineButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(100, 27, 43, 0.13);
+}
+
+.feelFrame {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  background: #eee5d9;
+  isolation: isolate;
+}
+
+.feelFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: radial-gradient(#e8d9c5, #f8f4ee);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.feelFrame:hover img {
+  transform: scale(1.055);
+}
+
+.feelFrame::after {
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(transparent, #21151570);
+  content: "";
+}
+
+.feelCaption {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 20px;
+  color: #fff;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.feelSide {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feelSide img {
+  width: 100%;
+  height: 205px;
+  background: #f6f1e9;
+  object-fit: contain;
+  transition:
+    transform 0.65s ease,
+    box-shadow 0.65s ease;
+}
+
+.feelSide img:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 30px rgba(50, 32, 23, 0.12);
+}
+
+
+/* =========================================================
+   SILK IN MOTION
+   Rectangular cards — NOT ARCH SHAPED
+========================================================= */
+
+.motionSection {
+  padding: 95px 5% 105px;
+  background: #fbfaf8;
+}
+
+.motionIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 20px 0 38px;
+}
+
+.motionIntro p {
+  max-width: 430px;
+  color: #746b62;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.motionIntro > span,
+.motionFoot {
+  color: #8a7457;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+/* Original static card layout */
+
+.motionStage {
+  display: flex;
+  min-height: 400px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  perspective: 1400px;
+}
+
+/* New horizontal motion gallery layout */
+
+.motionGallery {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow: hidden;
+  padding: 12px 0 22px;
+}
+
+.motionRow {
+  width: 100%;
+  overflow: visible;
+}
+
+.motionTrack {
+  display: flex;
+  width: max-content;
+  gap: 22px;
+  padding-right: 22px;
+  animation: rupshaMotionForward 42s linear infinite;
+  will-change: transform;
+}
+
+.motionRowReverse .motionTrack {
+  animation-name: rupshaMotionReverse;
+  animation-duration: 48s;
+}
+
+.motionGallery:hover .motionTrack {
+  animation-play-state: paused;
+}
+
+/* Shared rectangular card design */
+
+.motionCard {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(250px, 27vw, 350px);
+  height: clamp(320px, 36vw, 420px);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(198, 161, 91, 0.28);
+
+  /* Keep all four corners rectangular */
+  border-radius: 5px;
+
+  background: #40121f;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.65s ease;
+}
+
+/* Original staggered layout */
+
+.motionCard:nth-child(even) {
+  transform: rotateY(13deg);
+}
+
+.motion1 {
+  margin-top: 28px;
+}
+
+.motion2 {
+  margin-top: -18px;
+}
+
+.motion3 {
+  margin-top: 15px;
+}
+
+.motion4 {
+  margin-top: -28px;
+}
+
+.motion5 {
+  margin-top: 20px;
+}
+
+.motion6 {
+  margin-top: -8px;
+}
+
+.motionCard:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 45px rgba(64, 18, 31, 0.18);
+}
+
+/* Image and video support */
+
+.motionCard img,
+.motionCard video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  transition: transform 0.9s ease;
+}
+
+.motionCard:hover img,
+.motionCard:hover video {
+  transform: scale(1.09);
+}
+
+/* Original card overlay */
+
+.motionCard::after {
+  position: absolute;
+  inset: 50% 0 0;
+  z-index: 1;
+  background: linear-gradient(transparent, #170e12c9);
+  content: "";
+  pointer-events: none;
+}
+
+.motionCard > span,
+.motionCard > strong {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  color: #fff;
+}
+
+.motionCard > span {
+  bottom: 48px;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.motionCard > strong {
+  bottom: 17px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* New motion card elements */
+
+.motionCardShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(25, 12, 12, 0.12) 0%,
+    transparent 38%,
+    rgba(24, 9, 13, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.motionCardNumber {
+  position: absolute;
+  top: 23px;
+  left: 23px;
+  z-index: 2;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.motionPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(64, 18, 31, 0.18);
+  backdrop-filter: blur(8px);
+  transform: translate(-50%, -50%);
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.motionCard:hover .motionPlay {
+  background: rgba(198, 161, 91, 0.8);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.motionPlay span {
+  font-size: 22px;
+}
+
+.motionCardCopy {
+  position: absolute;
+  right: 23px;
+  bottom: 25px;
+  left: 23px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #fff;
+}
+
+.motionCardCopy small {
+  color: #e8d6ad;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.motionCardCopy strong {
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+}
+
+/* Motion section footer */
+
+.motionFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(100, 27, 43, 0.18);
+}
+
+/* Video modal */
+
+.motionModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 9, 12, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.motionModalContent {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: 92vh;
+  padding: 18px;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  background: #40121f;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.4);
+}
+
+.motionModalContent > video {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background: #14090c;
+}
+
+.motionModalClose {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e8d6ad;
+  border-radius: 50%;
+  color: white;
+  background: #641b2b;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.motionModalCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px 0 8px;
+  color: white;
+}
+
+.motionModalCaption span {
+  color: #e8d6ad;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.motionModalCaption strong {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.motionPause {
+  padding: 10px 16px;
+  border: 1px solid rgba(232, 214, 173, 0.5);
+  color: #e8d6ad;
+  background: transparent;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+@keyframes rupshaMotionForward {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rupshaMotionReverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================================================
+   BRIDAL COLLECTION
+   Arch shape is intentional ONLY in this section
+========================================================= */
+
+.bridalSection {
+  padding: 95px 5% 110px;
+  background: #fff;
+}
+
+.bridalGallery {
+  display: flex;
+  max-width: 1200px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  margin: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bridalArch {
+  flex: 1;
+  max-width: 205px;
+  text-align: center;
+}
+
+.bridalArch > div {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid #e7d8c3;
+  border-radius: 100px 100px 3px 3px;
+  background: #f1e8dc;
+  box-shadow: 0 10px 25px #5b3d2010;
+  isolation: isolate;
+}
+
+.bridalArch > div::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(198, 161, 91, 0);
+  content: "";
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+}
+
+.bridalArch:hover > div::after {
+  border-color: rgba(198, 161, 91, 0.8);
+}
+
+.bridalArch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.6s ease;
+  will-change: transform;
+}
+
+.bridalArch:hover img {
+  transform: scale(1.06);
+}
+
+.bridalArch:nth-child(even) {
+  transform: translateY(-23px);
+}
+
+.bridalArch > span {
+  display: block;
+  margin: 13px 0 5px;
+  color: #a1855f;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.bridalArch > strong {
+  color: #4d3028;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   THREE SILKS, ONE WEAVE
+========================================================= */
+
+.weaveSection {
+  padding: 90px 5% 75px;
+  background: #fff;
+}
+
+.threadArtwork {
+  position: relative;
+  max-width: 1200px;
+  height: 170px;
+  overflow: hidden;
+  margin: 0 auto 15px;
+}
+
+.threadArtwork i {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 100px;
+  border-top: 1px solid #b58d52;
+  border-radius: 50%;
+  transform: rotate(3deg);
+  transform-origin: center;
+  animation: silkWave 7s ease-in-out infinite alternate;
+}
+
+.threadArtwork i:nth-child(2) {
+  top: 25px;
+  border-color: #8b2639;
+  transform: rotate(-4deg);
+  animation-delay: -1.2s;
+}
+
+.threadArtwork i:nth-child(3) {
+  top: 48px;
+  border-color: #d6b36e;
+  transform: rotate(5deg);
+  animation-delay: -2.4s;
+}
+
+.threadArtwork i:nth-child(4) {
+  top: 70px;
+  border-color: #9b9a91;
+  transform: rotate(-3deg);
+  animation-delay: -3.6s;
+}
+
+.threadArtwork i:nth-child(5) {
+  top: 88px;
+  border-color: #6c8b83;
+  transform: rotate(2deg);
+  animation-delay: -4.8s;
+}
+
+@keyframes silkWave {
+  from {
+    transform: translateX(-1%) rotate(-4deg) scaleY(0.85);
+  }
+
+  to {
+    transform: translateX(1%) rotate(5deg) scaleY(1.15);
+  }
+}
+
+.weaveSelector {
+  display: flex;
+  max-width: 1000px;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  padding: 26px 0;
+  border-top: 1px solid #e8dfd2;
+}
+
+.weaveCopy h3 {
+  margin: 10px 0 5px;
+  color: #4a2824;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.weaveCopy p {
+  margin: 0 0 12px;
+  color: #8d7a67;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.weaveCopy > strong {
+  color: #741d30;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.weaveChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.weaveChoices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.55;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.weaveChoices button:hover {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
+.weaveChoices button > span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+}
+
+.weaveChoices button small {
+  color: #725d4b;
+  font-size: 8px;
+}
+
+.weaveChoices .weaveChosen {
+  opacity: 1;
+}
+
+.weaveChoices .weaveChosen > span {
+  outline-color: #9b7950;
+}
+
+
+/* =========================================================
+   PREMIUM OFFER TICKER
+========================================================= */
+
+.offerTicker {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  padding: 19px 0;
+  border-top: 1px solid rgba(118, 30, 50, 0.14);
+  border-bottom: 1px solid rgba(118, 30, 50, 0.14);
+  background: #f2ede4;
+  color: #641b2b;
+  isolation: isolate;
+}
+
+.offerTrack {
+  display: flex;
+  width: max-content;
+  animation: offerMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+.offerGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.offerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 30px;
+  color: #641b2b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  white-space: nowrap;
+}
+
+.offerItem i {
+  color: #c6a15b;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.offerTicker:hover .offerTrack {
+  animation-play-state: paused;
+}
+
+@keyframes offerMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 58px 6% 22px;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(198, 161, 91, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #40121f 0%,
+      #641b2b 48%,
+      #35101b 100%
+    );
+  color: #f6ecdc;
+  isolation: isolate;
+}
+
+/* Large background brand watermark */
+
+.footerWatermark {
+  position: absolute;
+  z-index: -1;
+  top: 43%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(110px, 25vw, 390px);
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-stroke: 1px rgba(232, 214, 173, 0.095);
+}
+
+/* Animated silk thread */
+
+.footerThread {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c6a15b,
+    #f1dfb5,
+    #c6a15b,
+    transparent
+  );
+  box-shadow: 0 0 14px rgba(198, 161, 91, 0.45);
+}
+
+.footerTop,
+.footerColumns,
+.footerBottom {
+  position: relative;
+  z-index: 1;
+}
+
+.footerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 42px;
+  border-bottom: 1px solid #ffffff35;
+}
+
+.footerBrand {
+  color: #f8f6f1;
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 78px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  transition:
+    letter-spacing 0.6s ease,
+    color 0.6s ease;
+}
+
+.footerBrand:hover {
+  letter-spacing: 0.24em;
+  color: #e8d6ad;
+}
+
+.footerTop p {
+  color: #e8d6ad;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.footerTop > a {
+  color: #e8d6ad;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.footerColumns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.5fr;
+  gap: 25px;
+  padding: 37px 0 45px;
+}
+
+.footerColumns > div:not(.footerSignoff) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerColumns small {
+  margin-bottom: 5px;
+  color: #d6b985;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.footerColumns a {
+  position: relative;
+  width: fit-content;
+  color: #f6ecdc;
+  font-size: 11px;
+  opacity: 0.8;
+  text-decoration: none;
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.footerColumns a:hover {
+  color: #e8d6ad;
+  opacity: 1;
+  text-decoration: underline;
+  transform: translateX(5px);
+}
+
+.footerSignoff {
+  color: #e8d6ad;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.footerSignoff em {
+  color: #e8d6ad;
+  font-weight: 400;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 214, 173, 0.18);
+  color: #e3cba7;
+  font-size: 7px;
+  letter-spacing: 1.3px;
+}
+
+
+/* =========================================================
+   BOTTOM BRAND MARQUEE
+========================================================= */
+
+.footerMarquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid rgba(198, 161, 91, 0.3);
+  background: #2b0c15;
+  color: #e8d6ad;
+}
+
+.footerMarqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: footerMarqueeMove 38s linear infinite;
+  will-change: transform;
+}
+
+.footerMarqueeGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 35px;
+  padding-right: 35px;
+}
+
+.footerMarqueeGroup span {
+  color: #e8d6ad;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.footerMarqueeGroup i {
+  color: #c6a15b;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.footerMarquee:hover .footerMarqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes footerMarqueeMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+  .tryLayout {
+    grid-template-columns: 82px minmax(0, 1fr) 230px;
+  }
+
+  .lookDetails {
+    padding-left: 17px;
+  }
+
+  .heroModel {
+    max-width: 98%;
+  }
+
+  .railPanelOpen {
+    grid-template-columns: minmax(0, 1fr) 275px;
+  }
+
+  .railGarment {
+    flex-basis: 19%;
+  }
+
+  .motionCard {
+    flex-basis: 125px;
+  }
+
+  .feelSection {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .feelSide {
+    display: none;
+  }
+
+  .footerColumns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .trySection,
+  .railSection,
+  .devotionSection,
+  .motionSection,
+  .bridalSection,
+  .weaveSection {
+    padding: 68px 0;
+  }
+
+  .tryIntro {
+    width: 90%;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+
+  .tryIntro h2 {
+    font-size: 43px;
+  }
+
+  .sideNote {
+    display: none;
+  }
+
+  .tryLayout {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    border: 0;
+  }
+
+  .modelStage {
+    order: 1;
+    min-height: 490px;
+  }
+
+  .heroModel {
+    height: 92%;
+    max-width: 94%;
+  }
+
+  .modelPicker {
+    order: 2;
+    justify-content: center;
+    padding: 15px 5%;
+    border: 0;
+  }
+
+  .verticalLabel {
+    display: none;
+  }
+
+  .modelThumbnails {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .modelThumb {
+    width: 48px;
+    height: 58px;
+  }
+
+  .lookDetails {
+    order: 3;
+    padding: 25px 7% 30px;
+    border-top: 1px solid #eee5d9;
+  }
+
+  .lookDetails h3 {
+    font-size: 25px;
+  }
+
+  .detailFoot {
+    margin-top: 20px;
+  }
+
+  /* Pick a Silk */
+
+  .pickSection {
+    padding: 70px 0 45px;
+  }
+
+  .pickHeader,
+  .editorialHeading {
+    display: block;
+    width: 90%;
+  }
+
+  .pickHeader .sectionHeading,
+  .editorialHeading .sectionHeading {
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .pickHeader > p,
+  .editorialHeading > p {
+    max-width: 320px;
+  }
+
+  .bookViewport {
+    padding: 12px 6% 25px;
+  }
+
+  .bookTrack {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .silkBook {
+    flex-basis: 155px;
+    height: 235px;
+  }
+
+  .bookCopy strong {
+    font-size: 19px;
+  }
+
+  .pickControls {
+    width: 88%;
+  }
+
+  /* Rail */
+
+  .railExperience,
+  .railPanelOpen {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .railGallery {
+    min-height: 450px;
+  }
+
+  .railTrack {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .railGarment {
+    flex: 0 0 33.33%;
+    min-width: 118px;
+    height: 385px;
+  }
+
+  .railGarment > img {
+    height: 305px;
+  }
+
+  .railProduct {
+    width: 100%;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .railProduct > img {
+    height: 260px;
+  }
+
+  /* Editorial */
+
+  .editorialViewport {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .editorialCard {
+    flex-basis: 205px;
+    height: 300px;
+  }
+
+  /* Feel the Drape */
+
+  .feelSection {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 72px 6%;
+  }
+
+  .feelFrame {
+    order: 2;
+    height: 390px;
+  }
+
+  .feelText {
+    order: 1;
+  }
+
+  .feelSide {
+    display: flex;
+    flex-direction: row;
+    order: 3;
+  }
+
+  .feelSide img {
+    height: 150px;
+  }
+
+  /* Silk in Motion */
+
+  .motionStage {
+    min-height: 330px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 15px 5%;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .motionStage .motionCard {
+    flex: 0 0 135px;
+    height: 250px;
+    border-radius: 5px;
+  }
+
+  .motionIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .motionGallery {
+    gap: 14px;
+  }
+
+  .motionTrack {
+    gap: 13px;
+    animation-duration: 34s;
+  }
+
+  .motionRowReverse .motionTrack {
+    animation-duration: 39s;
+  }
+
+  .motionGallery .motionCard {
+    flex: 0 0 68vw;
+    height: 340px;
+    border-radius: 5px;
+  }
+
+  .motionFoot {
+    flex-direction: column;
+    font-size: 8px;
+  }
+
+  .motionModal {
+    padding: 12px;
+  }
+
+  .motionModalContent {
+    padding: 10px;
+  }
+
+  .motionModalContent > video {
+    max-height: 65vh;
+  }
+
+  .motionModalClose {
+    top: -12px;
+    right: -7px;
+  }
+
+  /* Bridal */
+
+  .bridalGallery {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 15px 5% 20px;
+    scrollbar-width: none;
+  }
+
+  .bridalArch {
+    flex: 0 0 155px;
+  }
+
+  .bridalArch > div {
+    height: 245px;
+  }
+
+  .bridalArch:nth-child(even) {
+    transform: translateY(-10px);
+  }
+
+  /* Weave */
+
+  .threadArtwork {
+    height: 115px;
+  }
+
+  .weaveSelector {
+    display: block;
+    width: 90%;
+    padding-top: 22px;
+  }
+
+  .weaveChoices {
+    gap: 14px;
+    margin-top: 25px;
+  }
+
+  .weaveChoices button > span {
+    width: 27px;
+    height: 27px;
+  }
+
+  /* Offer ticker */
+
+  .offerTicker {
+    padding: 15px 0;
+  }
+
+  .offerItem {
+    gap: 14px;
+    padding: 0 19px;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .offerTrack {
+    animation-duration: 27s;
+  }
+
+  /* Footer */
+
+  .footer {
+    padding: 42px 6% 18px;
+  }
+
+  .footerWatermark {
+    top: 42%;
+    font-size: 27vw;
+    -webkit-text-stroke: 0.7px rgba(232, 214, 173, 0.09);
+  }
+
+  .footerTop {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .footerBrand {
+    font-size: 46px;
+  }
+
+  .footerTop p {
+    font-size: 12px;
+  }
+
+  .footerTop > a {
+    width: 100%;
+  }
+
+  .footerColumns {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 15px;
+  }
+
+  .footerSignoff {
+    font-size: 19px;
+    text-align: left;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 6px;
+  }
+
+  /* Bottom brand marquee */
+
+  .footerMarquee {
+    padding: 13px 0;
+  }
+
+  .footerMarqueeGroup {
+    gap: 22px;
+  }
+
+  .footerMarqueeGroup span {
+    font-size: 12px;
+  }
+
+  /* Mobile interaction adjustments */
+
+  .railGarment:hover {
+    transform: scale(1);
+  }
+
+  .silkBook:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================================
+   TABLET FOOTER REFINEMENTS
+========================================================= */
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .footerColumns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footerSignoff {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html) {
+    scroll-behavior: auto;
+  }
+
+  .heroModel,
+  .silkBook,
+  .editorialCard,
+  .motionCard,
+  .bridalArch img,
+  .railProduct,
+  .railGarment,
+  .feelFrame img,
+  .footerBrand,
+  .footerColumns a {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .offerTrack,
+  .footerMarqueeTrack,
+  .stageHalo,
+  .metalRail,
+  .threadArtwork i,
+  .motionTrack {
+    animation: none !important;
+  }
+}

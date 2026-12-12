@@ -1,0 +1,126 @@
+
+.ticker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  background: #5a1a2e;
+  color: #f3dcc0;
+  z-index: 100;
+  overflow: hidden;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.trackArea {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  animation: tickerMove 40s linear infinite;
+  will-change: transform;
+}
+
+.messageGroup {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.message {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.message strong {
+  color: #f3dcc0;
+  font-weight: 700;
+}
+
+.message > span {
+  color: #f3dcc0;
+}
+
+.diamond {
+  color: #c8963f;
+  margin: 0 12px;
+  font-size: 10px;
+}
+
+.credit {
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  background: #5a1a2e;
+  border-left: 1px solid rgba(243, 220, 192, 0.22);
+  color: #f3dcc0;
+  font-size: 9px;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.credit strong {
+  color: #e6b573;
+  margin-left: 3px;
+}
+
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) {
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 820px) {
+  .ticker {
+    height: 32px;
+  }
+
+  .credit {
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+  .credit span {
+    display: none;
+  }
+
+  .diamond {
+    margin: 0 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .credit {
+    font-size: 7px;
+    padding: 0 7px;
+  }
+}

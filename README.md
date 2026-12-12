@@ -39,6 +39,7 @@ The platform focuses on premium product presentation, smooth navigation, respons
 - Tailwind CSS
 - GSAP
 - Lenis
+- Python
 
 ### Backend
 - Node.js
