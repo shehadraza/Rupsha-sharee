@@ -23,11 +23,11 @@ export default function SmoothScroll({
     }
 
     const lenis = new Lenis({
-      lerp: 0.06,
+      lerp: 0.08,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 1,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2,
       anchors: true,
       autoRaf: false,
     });
@@ -50,23 +50,24 @@ export default function SmoothScroll({
     };
 
     window.addEventListener("load", refreshScroll);
+    window.addEventListener("resize", refreshScroll);
 
     document.fonts.ready.then(() => {
-      ScrollTrigger.refresh();
+      refreshScroll();
     });
+
+    const refreshTimer = window.setTimeout(refreshScroll, 500);
 
     return () => {
       window.removeEventListener("load", refreshScroll);
+      window.removeEventListener("resize", refreshScroll);
+
+      window.clearTimeout(refreshTimer);
 
       lenis.off("scroll", updateScroll);
       lenis.destroy();
 
       gsap.ticker.remove(raf);
-      ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.vars.id === "global-smooth-scroll") {
-          trigger.kill();
-        }
-      });
     };
   }, []);
 

@@ -3,9 +3,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import RupshaFooter from "@/components/layout/rupsha-footer";
 import OfferTicker from "@/components/layout/offer-ticker";
@@ -20,8 +17,6 @@ import SilkInMotion from "@/components/sections/silk-in-motion";
 import BridalCollection from "@/components/sections/bridal-collection";
 import ThreeSilksOneWeave from "@/components/sections/three-silks-one-weave";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const sectionTransition = {
   duration: 0.7,
   ease: [0.22, 1, 0.36, 1] as const,
@@ -35,31 +30,24 @@ export default function Home() {
 
   // Loading intro
   useEffect(() => {
-    document.body.style.overflow = "hidden";
-
     const loadingTimer = window.setTimeout(() => {
       setIsLoading(false);
     }, 1700);
 
     return () => {
       window.clearTimeout(loadingTimer);
-      document.body.style.overflow = "";
     };
   }, []);
 
-  // Start Lenis after loading screen finishes
+  // Page scroll progress
   useEffect(() => {
-    if (isLoading) return;
+    const updateProgress = () => {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
 
-    const lenis = new Lenis({
-      duration: 0.75,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.2,
-      autoRaf: false,
-    });
+      const progress =
+        scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
 
-    const updateScroll = ({ progress }: { progress: number }) => {
       const percentage = Math.round(progress * 100);
 
       if (progressFillRef.current) {
@@ -69,35 +57,21 @@ export default function Home() {
       if (progressTextRef.current) {
         progressTextRef.current.textContent = String(percentage).padStart(
           2,
-          "0"
+          "0",
         );
       }
-
-      ScrollTrigger.update();
     };
 
-    lenis.on("scroll", updateScroll);
+    updateProgress();
 
-    let animationFrame = 0;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      animationFrame = requestAnimationFrame(raf);
-    };
-
-    animationFrame = requestAnimationFrame(raf);
-
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
 
     return () => {
-      cancelAnimationFrame(animationFrame);
-      window.clearTimeout(refreshTimer);
-      lenis.off("scroll", updateScroll);
-      lenis.destroy();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
     };
-  }, [isLoading]);
+  }, []);
 
   return (
     <>
@@ -203,7 +177,8 @@ export default function Home() {
             transform: "rotate(180deg)",
           }}
         >
-          Developed by Shehad · RUPSHA is a fictional brand created for this demo project
+          Developed by Shehad · RUPSHA is a fictional brand created for this
+          demo project
         </span>
       </motion.aside>
 
@@ -302,12 +277,11 @@ export default function Home() {
         </motion.section>
       </motion.main>
 
-      {/* FIXED BOTTOM OFFER TICKER */}
+      {/* OFFER TICKER - ONE INSTANCE */}
       <OfferTicker />
 
-      {/* RUPSHA FOOTER */}
+      {/* FOOTER */}
       <RupshaFooter />
-       <OfferTicker />
     </>
   );
 }

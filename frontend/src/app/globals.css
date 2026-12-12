@@ -891,9 +891,7 @@ body {
     transition: none;
   }
 }
-html {
-  scroll-behavior: smooth;
-}
+
 
 section[id],
 footer[id] {
