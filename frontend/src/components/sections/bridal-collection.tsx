@@ -162,6 +162,17 @@ export default function BridalCollection() {
 
   const activeProduct = products[activeIndex];
 
+  // Automatically move to the next bridal product.
+  useEffect(() => {
+    if (loading || error || products.length <= 1) return;
+
+    const autoSlide = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % products.length);
+    }, 4000);
+
+    return () => window.clearInterval(autoSlide);
+  }, [loading, error, products.length]);
+
   const visibleProducts = useMemo(() => {
     return products.map((product, index) => {
       let offset = index - activeIndex;

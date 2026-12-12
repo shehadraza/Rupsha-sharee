@@ -86,6 +86,7 @@ function MotionCard({
           loop
           playsInline
           preload="none"
+          disablePictureInPicture
           aria-hidden="true"
         />
 
@@ -131,55 +132,125 @@ export default function SilkInMotion() {
     setOpened(null);
   }, []);
 
-  // Observe gallery videos and play only nearby videos.
+  // Keep only a small number of gallery videos playing.
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
-    const videos = section.querySelectorAll<HTMLVideoElement>(
-      "[data-motion-video]"
+    const videos = Array.from(
+      section.querySelectorAll<HTMLVideoElement>(
+        "[data-motion-video]",
+      ),
     );
+
+    const visibleVideos = new Map<
+      HTMLVideoElement,
+      number
+    >();
+
+    const isMobile = window.matchMedia(
+      "(max-width: 768px)",
+    );
+
+    const getVideoLimit = () => (isMobile.matches ? 2 : 4);
+
+    const updateVideos = () => {
+      if (openedRef.current !== null) {
+        videos.forEach((video) => video.pause());
+        return;
+      }
+
+      const limit = getVideoLimit();
+
+      const selectedVideos = Array.from(
+        visibleVideos.entries(),
+      )
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([video]) => video);
+
+      const selectedSet = new Set(selectedVideos);
+
+      videos.forEach((video) => {
+        if (!selectedSet.has(video)) {
+          video.pause();
+        }
+      });
+
+      selectedVideos.forEach((video) => {
+        if (video.paused) {
+          video.play().catch(() => undefined);
+        }
+      });
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const video = entry.target as HTMLVideoElement;
 
-          if (openedRef.current !== null) {
-            video.pause();
-            return;
-          }
-
           if (entry.isIntersecting) {
-            video.play().catch(() => undefined);
+            visibleVideos.set(
+              video,
+              entry.intersectionRatio,
+            );
           } else {
+            visibleVideos.delete(video);
             video.pause();
           }
         });
+
+        updateVideos();
       },
       {
         root: null,
-        rootMargin: "60px 0px",
-        threshold: 0.01,
-      }
+        rootMargin: "0px",
+        threshold: [0.1, 0.35, 0.6],
+      },
     );
 
     videos.forEach((video) => observer.observe(video));
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        videos.forEach((video) => video.pause());
+      } else {
+        updateVideos();
+      }
+    };
+
+    const handleResize = () => updateVideos();
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange,
+    );
+
+    window.addEventListener("resize", handleResize);
+
     return () => {
       observer.disconnect();
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange,
+      );
+
+      window.removeEventListener("resize", handleResize);
+
       videos.forEach((video) => video.pause());
+      visibleVideos.clear();
     };
   }, []);
 
-  // Animate section heading and gallery rows.
+  // Animate the heading and gallery when the section appears.
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
-    const ctx = gsap.context(() => {
+    const context = gsap.context(() => {
       gsap.fromTo(
         "[data-motion-heading]",
         {
@@ -196,7 +267,7 @@ export default function SilkInMotion() {
             start: "top 85%",
             once: true,
           },
-        }
+        },
       );
 
       gsap.fromTo(
@@ -216,14 +287,14 @@ export default function SilkInMotion() {
             start: "top 78%",
             once: true,
           },
-        }
+        },
       );
     }, section);
 
-    return () => ctx.revert();
+    return () => context.revert();
   }, []);
 
-  // Pause gallery videos and play the selected modal video.
+  // Pause gallery videos while the selected film is open.
   useEffect(() => {
     if (opened === null) return;
 
@@ -231,7 +302,7 @@ export default function SilkInMotion() {
 
     const galleryVideos =
       section?.querySelectorAll<HTMLVideoElement>(
-        "[data-motion-video]"
+        "[data-motion-video]",
       );
 
     galleryVideos?.forEach((video) => video.pause());
@@ -252,7 +323,7 @@ export default function SilkInMotion() {
     };
   }, [opened]);
 
-  // Close modal using Escape key.
+  // Close the film with Escape.
   useEffect(() => {
     if (opened === null) return;
 
@@ -373,7 +444,7 @@ export default function SilkInMotion() {
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </section>
   );

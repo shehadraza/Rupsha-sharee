@@ -565,3 +565,63 @@
     transition: none;
   }
 }
+
+/* Performance optimization — preserve the existing design */
+
+.motionTrack {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.motionMedia video {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  object-position: center;
+}
+
+/* Avoid expensive hover effects on touch devices */
+@media (hover: none) {
+  .motionCard:hover {
+    filter: none;
+  }
+
+  .motionCard:hover .motionMedia video {
+    transform: scale(1.055);
+  }
+}
+
+/* Keep mobile rendering lighter */
+@media (max-width: 768px) {
+  .motionGallery {
+    perspective: none;
+  }
+
+  .motionCard {
+    transform-style: flat;
+    transition: none;
+  }
+
+  .motionCard:nth-child(odd) {
+    transform: none;
+  }
+
+  .motionCard:nth-child(even) {
+    transform: none;
+  }
+
+  .motionCard:hover,
+  .motionCard:focus-visible {
+    transform: none;
+  }
+
+  .motionMedia video {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionTrack {
+    will-change: auto;
+  }
+}
